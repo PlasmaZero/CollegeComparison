@@ -1,0 +1,27 @@
+{
+  "title": "College Scorecard: Most Recent Cohorts, Institution, May 19 2025",
+  "publisher": "U.S. Department of Education",
+  "release": "2025-05-19",
+  "mirrorRepository": "https://github.com/chhuang216/student-outcomes-reporting",
+  "commit": "db52eb63396d4c9bb5fa52dac0a23e97ff9b6ed3",
+  "url": "https://raw.githubusercontent.com/chhuang216/student-outcomes-reporting/db52eb63396d4c9bb5fa52dac0a23e97ff9b6ed3/data/raw/Most-Recent-Cohorts-Institution_05192025.csv",
+  "sha256": "458657d8ebf95360a4849f561689ea5918859f1bd819c661131083d4e797f36b",
+  "rawRows": 6429,
+  "rawColumns": 3306,
+  "preparedInstitutions": 1911,
+  "population": "CURROPER=1; PREDDEG=3; UGDS>0; STABBR is a U.S. state or Washington DC",
+  "missingTokens": [
+    "NULL",
+    "PrivacySuppressed",
+    "PS",
+    "empty/NA"
+  ],
+  "documentation": "https://collegescorecard.ed.gov/assets/InstitutionDataDocumentation.pdf",
+  "dataDictionary": "https://collegescorecard.ed.gov/assets/CollegeScorecardDataDictionary.xlsx",
+  "retrievedDate": "2026-11-05",
+  "software": {
+    "python": "3.12.14",
+    "pandas": "3.0.1",
+    "numpy": "2.5.4"
+  }
+}

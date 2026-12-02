@@ -1,0 +1,14 @@
+{
+  "name": "college-in-perspective",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CSE 332 linked visual analytics of college costs, debt, and outcomes",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "start:open": "node server.mjs --open",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/dashboard.spec.mjs"
+  },
+  "engines": { "node": ">=18" }
+}

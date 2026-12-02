@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "quality": {
+    "institutions": 1911,
+    "referenceFields": 2,
+    "categoricalFields": 4,
+    "numericFields": 16,
+    "totalCells": 42042,
+    "presentCells": 38945,
+    "completeAllFields": 1004,
+    "missing": {
+      "id": 0,
+      "name": 0,
+      "state": 0,
+      "control": 0,
+      "region": 0,
+      "locale": 0,
+      "enrollment": 0,
+      "cost": 178,
+      "tuitionIn": 91,
+      "tuitionOut": 91,
+      "admission": 334,
+      "sat": 873,
+      "completion": 137,
+      "retention": 138,
+      "pell": 11,
+      "loans": 11,
+      "debt": 188,
+      "earnings6": 142,
+      "earnings10": 147,
+      "netPrice": 173,
+      "netPriceLow": 211,
+      "netPriceHigh": 372
+    }
+  },
+  "pca": {
+    "features": [
+      "netPrice",
+      "debt",
+      "earnings10",
+      "completion",
+      "retention",
+      "pell",
+      "enrollment"
+    ],
+    "logFeatures": [
+      "netPrice",
+      "debt",
+      "earnings10",
+      "enrollment"
+    ],
+    "nComplete": 1576,
+    "nExcluded": 335,
+    "explainedVariance": [
+      0.4511427679552169,
+      0.22575424656143717,
+      0.09997445355000524,
+      0.07467621846873779,
+      0.06241955594931236,
+      0.05537653381237439,
+      0.030656223702916097
+    ],
+    "loadings": [
+      {
+        "feature": "netPrice",
+        "pc1": 0.19009103021958065,
+        "pc2": 0.6553771281170746
+      },
+      {
+        "feature": "debt",
+        "pc1": -0.14727661647869095,
+        "pc2": 0.597550388644812
+      },
+      {
+        "feature": "earnings10",
+        "pc1": 0.44755370605569816,
+        "pc2": 0.0005706349443312941
+      },
+      {
+        "feature": "completion",
+        "pc1": 0.4986797279854439,
+        "pc2": 0.07551003513064775
+      },
+      {
+        "feature": "retention",
+        "pc1": 0.4710153982803901,
+        "pc2": -0.038829743944094386
+      },
+      {
+        "feature": "pell",
+        "pc1": -0.4404244577635329,
+        "pc2": -0.14430727856219283
+      },
+      {
+        "feature": "enrollment",
+        "pc1": 0.27813665552617234,
+        "pc2": -0.43055768751816403
+      }
+    ],
+    "standardization": {
+      "mean": [
+        9.88728377537101,
+        10.022621956058266,
+        10.910209403733559,
+        0.5584213832487309,
+        0.740226269035533,
+        0.33672220812182735,
+        7.7263149836245155
+      ],
+      "scale": [
+        0.43748901560444975,
+        0.22569719155090776,
+        0.25669433256219215,
+        0.19246152171532893,
+        0.14333352800033936,
+        0.14552240329973,
+        1.2885923791271963
+      ]
+    },
+    "transform": "log(1 + x) for dollars/counts, then population-standardize each of seven features; PCA fit once on all complete eligible institutions. Coordinates stay fixed under filters."
+  },
+  "clustering": {
+    "chosenK": 2,
+    "selectionRule": "Largest silhouette among K=2..6; inspect group medians for interpretability. Seed=332, n_init=30.",
+    "diagnostics": [
+      {
+        "k": 2,
+        "inertia": 7987.425893148078,
+        "silhouette": 0.24227100830248371
+      },
+      {
+        "k": 3,
+        "inertia": 6784.641018044309,
+        "silhouette": 0.2300844313391249
+      },
+      {
+        "k": 4,
+        "inertia": 5881.4635475613795,
+        "silhouette": 0.20880995076821598
+      },
+      {
+        "k": 5,
+        "inertia": 5456.143604765496,
+        "silhouette": 0.1760788133261395
+      },
+      {
+        "k": 6,
+        "inertia": 5053.8798472968665,
+        "silhouette": 0.18610094391387855
+      }
+    ],
+    "profiles": [
+      {
+        "cluster": 1,
+        "n": 891,
+        "medians": {
+          "netPrice": 18191.0,
+          "debt": 24094.0,
+          "earnings10": 48376.0,
+          "completion": 0.4609,
+          "retention": 0.6875,
+          "pell": 0.397,
+          "enrollment": 1276.0
+        }
+      },
+      {
+        "cluster": 2,
+        "n": 685,
+        "medians": {
+          "netPrice": 24021.0,
+          "debt": 23250.0,
+          "earnings10": 63126.0,
+          "completion": 0.701,
+          "retention": 0.8417,
+          "pell": 0.2241,
+          "enrollment": 2973.0
+        }
+      }
+    ],
+    "highlyOverlappingMeasures": []
+  },
+  "sensitivity": {
+    "method": "Median imputation of log-transformed features across all eligible institutions, followed by refitted standardization, PCA and K-means.",
+    "nIncluded": 1911,
+    "nWithImputedInputs": 335,
+    "explainedVariance": [
+      0.39450165666214393,
+      0.18919017114887626
+    ],
+    "componentAbsoluteCosines": [
+      0.9969079848117097,
+      0.9866726386653646
+    ],
+    "adjustedRandOnComplete": 0.6594099681939493,
+    "warning": "PCA component signs are arbitrary. Stability measures describe aggregate sensitivity, not individual college quality."
+  },
+  "correlations": {
+    "pairs": [
+      {
+        "x": "netPrice",
+        "y": "earnings10",
+        "n": 1651,
+        "rho": 0.2856341471432886
+      },
+      {
+        "x": "netPrice",
+        "y": "completion",
+        "n": 1707,
+        "rho": 0.4096581024182632
+      },
+      {
+        "x": "debt",
+        "y": "earnings10",
+        "n": 1701,
+        "rho": -0.21155691657803713
+      },
+      {
+        "x": "netPriceLow",
+        "y": "completion",
+        "n": 1672,
+        "rho": 0.07181481655736341
+      }
+    ],
+    "byControl": [
+      {
+        "group": "For-profit",
+        "x": "netPrice",
+        "y": "earnings10",
+        "n": 96,
+        "rho": 0.23882562424278023
+      },
+      {
+        "group": "Private nonprofit",
+        "x": "netPrice",
+        "y": "earnings10",
+        "n": 1001,
+        "rho": 0.4323314680795401
+      },
+      {
+        "group": "Public",
+        "x": "netPrice",
+        "y": "earnings10",
+        "n": 554,
+        "rho": 0.3258628070511725
+      }
+    ],
+    "byAdmission": [
+      {
+        "group": "0–25% admitted",
+        "x": "netPrice",
+        "y": "earnings10",
+        "n": 77,
+        "rho": -0.019638385551620004
+      },
+      {
+        "group": "25–50% admitted",
+        "x": "netPrice",
+        "y": "earnings10",
+        "n": 151,
+        "rho": 0.3208333224411487
+      },
+      {
+        "group": "50–75% admitted",
+        "x": "netPrice",
+        "y": "earnings10",
+        "n": 433,
+        "rho": 0.2597910967608527
+      },
+      {
+        "group": "75–100% admitted",
+        "x": "netPrice",
+        "y": "earnings10",
+        "n": 805,
+        "rho": 0.2531773341545602
+      }
+    ]
+  },
+  "caveats": [
+    "Observational institution-level associations do not identify causal effects or predict an individual student's earnings.",
+    "Institutions receive equal weight. Group medians describe colleges rather than the typical student.",
+    "The most-recent-cohorts file combines measures from different underlying years and populations; it is not one entering cohort.",
+    "Net price covers full-time, first-time Title IV-aided undergraduates; public net prices use in-state students. Low-income means family income $0–$30,000; high-income means above $110,000.",
+    "Earnings cover federally aided former students working and not enrolled, ten or six years after entry; these are not graduate-only salaries.",
+    "Graduate debt is median cumulative federal debt among borrowers completing credentials, excluding Parent PLUS; it is not annual tuition or all students' debt.",
+    "Six-year completion is 150% of normal time for first-time, full-time bachelor's-seeking students at the original institution.",
+    "Suppressed or unavailable values remain null; each view reports valid cases. PCA and clusters exclude incomplete profiles from their primary analysis."
+  ]
+}

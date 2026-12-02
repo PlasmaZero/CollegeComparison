@@ -1,0 +1,110 @@
+<!-- Ai Scaffold and implementation -->
+ <!-- Utilized it to sound more professional and used it to create text generation -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#143b42">
+  <meta name="description" content="Explore how college costs, student debt, and outcomes compare across U.S. bachelor's degree institutions using linked interactive visualizations and College Scorecard data.">
+  <title>College, in perspective. | CSE 332</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="vendor/d3.min.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="dashboard">
+    <header class="masthead">
+      <div class="identity">
+        <div class="eyebrow"><span class="brand-mark" aria-hidden="true">◫</span> CSE 332 <span class="eyebrow-divider">/</span> VISUAL ANALYTICS</div>
+        <h1>College, <span>in perspective.</span></h1>
+        <p class="subtitle">Does paying more mean better outcomes? Explore the trade-offs between cost, debt, and opportunity.</p>
+      </div>
+      <div class="header-right">
+        <div class="legend" aria-label="Institution control legend">
+          <span><i class="legend-dot public"></i>Public</span>
+          <span><i class="legend-dot nonprofit"></i>Private nonprofit</span>
+          <span><i class="legend-dot profit"></i>For-profit</span>
+        </div>
+        <div class="header-actions">
+          <button id="about-button" class="button button-quiet" type="button"><span aria-hidden="true">ⓘ</span> How to explore</button>
+          <button id="reset-button" class="button button-primary" type="button"><span aria-hidden="true">↺</span> Reset view</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="filter-toolbar" aria-label="Filter colleges">
+      <div class="filter-heading"><span class="filter-icon" aria-hidden="true">☷</span><span>REFINE<br>YOUR VIEW</span></div>
+      <label class="filter-field">State<select id="filter-state" aria-label="Filter by state"></select></label>
+      <label class="filter-field">Region<select id="filter-region" aria-label="Filter by region"></select></label>
+      <label class="filter-field">Control<select id="filter-control" aria-label="Filter by institution control"></select></label>
+      <label class="filter-field">Locale<select id="filter-locale" aria-label="Filter by locale"></select></label>
+      <label class="filter-field price-filter"><span>Max. annual net price <output id="max-price-label" for="max-price">Any</output></span><input id="max-price" type="range" min="0" max="100000" value="100000" step="500" aria-label="Maximum annual net price"></label>
+      <label class="filter-field search-filter">Find a college<input id="search" type="search" placeholder="Search by name…" autocomplete="off" aria-label="Search college names"></label>
+    </section>
+
+    <section class="summary-ribbon" aria-label="Summary of the current view">
+      <div class="summary-item count-summary"><div><span id="pool-count" class="summary-value">—</span><span class="summary-label">colleges in view</span></div><div class="selected-summary"><span class="selection-dot"></span><strong id="selection-count">0</strong> selected</div></div>
+      <div class="summary-item"><span class="summary-label">Median annual net price</span><strong id="summary-price" class="summary-value">—</strong></div>
+      <div class="summary-item"><span class="summary-label">Median earnings - 10 years</span><strong id="summary-earnings" class="summary-value">—</strong></div>
+      <div class="summary-item"><span class="summary-label">Median completion - 6 years</span><strong id="summary-completion" class="summary-value">—</strong></div>
+      <div class="selection-controls"><label>Brush mode<select id="selection-mode" aria-label="How a brush changes the selection"><option value="replace">Replace selection</option><option value="intersect">Intersect selection</option><option value="add">Add to selection</option></select></label><button id="clear-selection" class="text-button" type="button">Clear selection</button></div>
+      <div id="selection-feedback" class="selection-feedback" role="status" hidden></div>
+    </section>
+
+    <main class="chart-grid" aria-label="Linked college comparison charts">
+      <section class="panel" aria-labelledby="cost-title">
+        <div class="panel-topline"><div class="panel-heading"><span class="panel-number">01</span><h2 id="cost-title" class="panel-title">The price of opportunity</h2></div><span class="panel-tag">COST &amp; OUTCOMES</span></div>
+        <div class="chart-controls"><label>X axis<select id="cost-x" aria-label="Cost chart horizontal dimension"></select></label><label>Y axis<select id="cost-y" aria-label="Cost chart vertical dimension"></select></label><span class="interaction-hint">Drag to select ↗</span></div>
+        <div id="cost-chart" class="chart" aria-label="Cost and outcomes scatterplot"></div>
+        <p id="cost-note" class="chart-note">Each dot is one college. Drag a rectangle to compare a group.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="debt-title">
+        <div class="panel-topline"><div class="panel-heading"><span class="panel-number">02</span><h2 id="debt-title" class="panel-title">What follows the degree</h2></div><label class="mode-switch"><span class="sr-only">Chart view</span><select id="debt-mode" aria-label="Debt chart view"><option value="scatter">Debt &amp; earnings</option><option value="pca">PCA profiles</option></select></label></div>
+        <div class="chart-controls"><label>X axis<select id="debt-x" aria-label="Debt chart horizontal dimension"></select></label><label>Y axis<select id="debt-y" aria-label="Debt chart vertical dimension"></select></label><span class="interaction-hint">Hover for details</span></div>
+        <div id="debt-chart" class="chart" aria-label="Debt and earnings scatterplot or PCA profiles"></div>
+        <p id="debt-note" class="chart-note">Compare debt with later earnings, or explore similarity in PCA view.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="group-title">
+        <div class="panel-topline"><div class="panel-heading"><span class="panel-number">03</span><h2 id="group-title" class="panel-title">A wider frame of reference</h2></div><span class="panel-tag">GROUP MEDIANS</span></div>
+        <div class="chart-controls"><label>Group by<select id="group-by" aria-label="Group colleges by"><option value="control">Control</option><option value="region">Region</option><option value="locale">Locale</option></select></label><label>Measure<select id="group-metric" aria-label="Group comparison measure"></select></label><span class="interaction-hint">Click a bar to select</span></div>
+        <div id="group-chart" class="chart chart-scroll" aria-label="Group median comparison bar chart"></div>
+        <p id="group-note" class="chart-note">Group medians weight every college equally. Counts reflect available data.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="parallel-title">
+        <div class="panel-topline"><div class="panel-heading"><span class="panel-number">04</span><h2 id="parallel-title" class="panel-title">The whole picture</h2></div><div class="axis-picker"><button id="axis-settings" class="button button-small" type="button" aria-expanded="false" aria-controls="axis-options">Choose axes <span aria-hidden="true">⌄</span></button><div id="axis-options" class="axis-options" hidden></div></div></div>
+        <div class="parallel-caption"><span>Drag axis titles <-> to reorder</span><span class="interaction-hint">Drag vertically on axes to select</span></div>
+        <div id="parallel-chart" class="chart chart-scroll" aria-label="Parallel coordinates chart"></div>
+        <p id="parallel-note" class="chart-note">Each line is one college. Gaps indicate missing data.</p>
+      </section>
+    </main>
+
+    <footer class="dashboard-footer">
+      <div id="school-detail" class="school-detail" aria-live="polite">Hover over a college to see its profile. Click to keep it in focus.</div>
+      <div class="footer-source"><span id="data-status">College Scorecard · May 2025 archive</span><span class="footer-dot">·</span><button id="methods-button" class="text-button" type="button">Data &amp; methods ↗</button></div>
+    </footer>
+  </div>
+
+  <div id="loading-message" class="loading-overlay" role="status"><span class="loading-spinner" aria-hidden="true"></span><strong>Putting college in perspective…</strong><span>Loading the College Scorecard data.</span></div>
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+
+  <dialog id="about-dialog" class="info-dialog" aria-labelledby="about-title">
+    <div class="dialog-header"><div><p class="eyebrow">A LINKED VIEW</p><h2 id="about-title">Make a more informed comparison.</h2></div><button id="close-about" class="close-button" type="button" aria-label="Close exploration guide">×</button></div>
+    <div class="dialog-body">
+      <p>Tuition is one part of the story. Explore how annual net price, federal borrowing, completion, and later earnings fit together across U.S. colleges that predominantly award bachelor's degrees.</p>
+      <div class="guide-step"><span>1</span><div><h3>Start with a question</h3><p>Filter by state, region, control, or locale. Adjust the maximum net price or search for a college by name. Changing a filter starts a fresh selection of all matching schools.</p></div></div>
+      <div class="guide-step"><span>2</span><div><h3>Connect the views</h3><p>Drag a box in either scatterplot, drag vertically on a parallel axis, or click a group bar. The same colleges are highlighted throughout the dashboard. Replace, add, and intersect apply to scatter and group selections. Parallel axis ranges combine with AND; move a range or drag its ends to adjust it, and click an unused part of that axis to clear it.</p></div></div>
+      <div class="guide-step"><span>3</span><div><h3>Look beyond one number</h3><p>Drag a parallel axis title left or right to reorder the dimensions. A focused title also supports arrow keys to reorder and Delete to clear its range. Swap chart dimensions, compare group medians, and switch to PCA profiles to see colleges with similar multivariate patterns. Hover for details and click a college to keep its profile in focus.</p></div></div>
+      <p class="dialog-callout">These are institutional comparisons, not rankings or predictions of what an individual student will earn. Associations do not establish cause and effect.</p>
+      <p class="dialog-credit">CSE 332 Capstone · Daniel Zhou &amp; Matthew Chang</p>
+    </div>
+  </dialog>
+  <dialog id="methods-dialog" class="info-dialog methods-dialog" aria-labelledby="methods-title">
+    <div class="dialog-header"><div><p class="eyebrow">BEHIND THE VIEW</p><h2 id="methods-title">Data &amp; methods</h2></div><button id="close-methods" class="close-button" type="button" aria-label="Close data and methods">×</button></div>
+    <div id="methods-content" class="dialog-body"><p>Loading methodology…</p></div>
+  </dialog>
+</body>
+</html>
